@@ -25,6 +25,19 @@ function configureMarked() {
                     return `<a href="#${href}" onclick="event.preventDefault(); loadContent('${safePath}');">${text}</a>`;
                 }
                 return `<a href="${href}"${title ? ` title="${title}"` : ''}>${text}</a>`;
+            },
+            image(href, title, text) {
+                if (href && typeof href === 'object') {
+                    title = href.title;
+                    text = href.text;
+                    href = href.href;
+                }
+                if (!href) return '';
+                const esc = (s) => String(s == null ? '' : s).replace(/"/g, '&quot;');
+                const alt = text ? ` alt="${esc(text)}"` : '';
+                const ttl = title ? ` title="${esc(title)}"` : '';
+                // 懒加载 + 异步解码，提升首屏与滚动性能
+                return `<img src="${href}"${alt}${ttl} loading="lazy" decoding="async">`;
             }
         }
     });
@@ -78,39 +91,59 @@ function generateMenu(menuItems, parent = document.getElementById('sidebar-menu'
         li.className = 'nav-item';
 
         if (item.children) {
-            // 创建带子菜单的项目
+            // 创建带子菜单的项目：父标题有 path 则跳转文档，无 path 则仅展开/收起
             const a = document.createElement('a');
             a.className = 'nav-link parent-menu';
-            a.href = '#';
+            a.href = item.path ? '#' + item.path : '#';
             a.textContent = item.title;
-            
+
             // 添加展开/收起指示器
             const indicator = document.createElement('span');
             indicator.className = 'menu-indicator';
             indicator.textContent = '▼';
             a.appendChild(indicator);
-            
-            // 添加点击事件处理
+
+            // 点击右侧 ▼ 仅展开/收起子标题，不触发导航
+            indicator.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleSubmenu();
+            };
+
+            // 父标题点击：有对应文档则跳转，无文档则回退为展开/收起
             a.onclick = (e) => {
                 e.preventDefault();
+                if (e.target.closest('.menu-indicator')) return;
+                if (item.path) {
+                    loadContent(item.path);
+                    if (window.innerWidth < 768) {
+                        const sidebar = document.querySelector('.sidebar');
+                        if (sidebar && sidebar.classList.contains('show') && typeof bootstrap !== 'undefined') {
+                            const collapse = bootstrap.Collapse.getInstance(sidebar);
+                            if (collapse) collapse.hide();
+                            else sidebar.classList.remove('show');
+                        }
+                    }
+                } else {
+                    toggleSubmenu();
+                }
+            };
+
+            function toggleSubmenu() {
                 const submenu = li.querySelector('ul');
-                const indicator = a.querySelector('.menu-indicator');
-                
                 if (submenu.style.display === 'none') {
                     submenu.style.display = 'block';
                     submenu.style.maxHeight = submenu.scrollHeight + 'px';
-                    indicator.textContent = '▼';
                     indicator.style.transform = 'rotate(0deg)';
                 } else {
                     submenu.style.maxHeight = '0';
                     setTimeout(() => {
                         submenu.style.display = 'none';
                     }, 300);
-                    indicator.textContent = '▼';
                     indicator.style.transform = 'rotate(-90deg)';
                 }
-            };
-            
+            }
+
             li.appendChild(a);
 
             const ul = document.createElement('ul');

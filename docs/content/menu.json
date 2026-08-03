@@ -5,138 +5,106 @@
             "path": "quick-start.md"
         },
         {
-            "title": "悬浮菜单",
+            "title": "悬浮入口",
             "children": [
                 {
-                    "title": "悬浮侧边栏",
+                    "title": "悬浮球",
+                    "path": "basic/floating-ball.md",
                     "children": [
                         {
-                            "title": "AI大模型对话面板",
-                            "path": "basic/floating-menu.md"
+                            "title": "扇形菜单",
+                            "path": "basic/floating-fan-menu.md"
                         },
                         {
-                            "title": "网页面板",
-                            "path": "basic/floating-menu.md"
+                            "title": "条形菜单",
+                            "path": "basic/floating-bar-menu.md"
                         },
                         {
-                            "title": "搜索面板",
-                            "path": "basic/shortcuts.md"
+                            "title": "拖拽菜单",
+                            "path": "basic/floating-drag-trigger.md"
                         },
                         {
-                            "title": "动作触发面板",
-                            "path": "basic/shortcuts.md"
+                            "title": "功能选择界面",
+                            "path": "basic/function-selector.md",
+                            "children": [
+                                {
+                                    "title": "添加自定义小程序",
+                                    "path": "basic/smallprogram.md"
+                                }
+                            ]
                         }
                     ]
                 },
                 {
-                    "title": "悬浮球",
+                    "title": "全局负一屏",
+                    "path": "basic/global-minus-one.md",
                     "children": [
                         {
-                            "title": "点击展开菜单",
-                            "path": "basic/floating-menu.md"
+                            "title": "聚合搜索面板",
+                            "path": "basic/panel-search.md"
                         },
                         {
-                            "title": "长按功能",
-                            "path": "basic/floating-menu.md"
+                            "title": "摄像头操控面板",
+                            "path": "basic/panel-camera.md"
                         },
                         {
-                            "title": "拖拽菜单",
-                            "path": "basic/shortcuts.md"
+                            "title": "聚合网页面板",
+                            "path": "basic/panel-web.md"
                         },
                         {
-                            "title": "甩动悬浮球屏幕自滚动",
-                            "path": "basic/shortcuts.md"
+                            "title": "计算器面板",
+                            "path": "basic/panel-calculator.md"
                         },
                         {
-                            "title": "快捷方式",
+                            "title": "剪切板面板",
+                            "path": "basic/panel-clipboard.md"
+                        },
+                        {
+                            "title": "第三方面板",
                             "children": [
-                        {
-                            "title": "App",
-                            "path": "basic/floating-menu.md"
-                        },
-                        {
-                            "title": "一步",
-                            "path": "basic/floating-menu.md"
-                        },
-                        {
-                            "title": "小程序",
-                            "path": "basic/smallprogram.md"
-                        },
-                        {
-                            "title": "网页",
-                            "path": "basic/shortcuts.md"
-                        },
-                        {
-                            "title": "内置功能",
-                            "path": "basic/floating-menu.md"
-                        },
-                        {
-                            "title": "小部件Widget",
-                            "path": "basic/shortcuts.md"
-                        },
-                        {
-                            "title": "联系人",
-                            "path": "basic/shortcuts.md"
-                        },
-                        {
-                            "title": "图片",
-                            "path": "basic/floating-menu.md"
-                        },
-                        {
-                            "title": "文件",
-                            "path": "basic/shortcuts.md"
-                        }
-                    ]
+                                {
+                                    "title": "Widget 面板",
+                                    "path": "basic/panel-widget.md"
+                                },
+                                {
+                                    "title": "网页面板",
+                                    "path": "basic/panel-third-web.md"
+                                },
+                                {
+                                    "title": "应用面板 / Native View 面板",
+                                    "path": "basic/panel-nativeview.md"
+                                }
+                            ]
                         }
                     ]
                 }
             ]
         },
-        {
-            "title": "主页面板",
-            "children": [
-                        {
-                            "title": "AI大模型对话面板",
-                            "path": "basic/floating-menu.md"
-                        },
-                        {
-                            "title": "网页面板",
-                            "path": "basic/floating-menu.md"
-                        },
-                        {
-                            "title": "搜索面板",
-                            "path": "basic/shortcuts.md"
-                        },
-                        {
-                            "title": "动作触发面板",
-                            "path": "basic/shortcuts.md"
-                        }
-                    ]
-        },
-        {
-            "title": "系统菜单",
-            "children": [
-                        {
-                            "title": "通知栏菜单",
-                            "path": "basic/floating-menu.md"
-                        },
-                        {
-                            "title": "控制中心磁贴",
-                            "path": "basic/floating-menu.md"
-                        },
-                        {
-                            "title": "小部件菜单",
-                            "path": "basic/shortcuts.md"
-                        },
-                        {
-                            "title": "应用程序快捷菜单",
-                            "path": "basic/shortcuts.md"
-                        },
-                        {
-                            "title": "桌面快捷方式",
-                            "path": "basic/shortcuts.md"
-                        }
-                    ]
+                {
+                    "title": "系统菜单入口",
+                    "path": "basic/system-integration.md",
+                    "children": [
+                {
+                    "title": "通知栏菜单",
+                    "path": "basic/system-notification.md"
+                },
+                {
+                    "title": "控制中心磁贴",
+                    "path": "basic/system-control-center.md"
+                },
+                {
+                    "title": "小部件菜单",
+                    "path": "basic/system-widget.md"
+                },
+                {
+                    "title": "应用程序快捷菜单",
+                    "path": "basic/system-app-shortcut.md"
+                },
+                {
+                    "title": "桌面快捷方式",
+                    "path": "basic/system-desktop-shortcut.md"
+                }
+            ]
         },
         {
             "title": "权限说明",

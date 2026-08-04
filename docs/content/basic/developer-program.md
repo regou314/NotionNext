@@ -4,17 +4,17 @@
 
 ---
 
-## 第三方内面板（共建内容总览）
+## 第三方面板（共建内容总览）
 
 全局负一屏中的「第三方面板」是接入第三方内容的统一入口，与五大内置面板同级。它包含以下三类面板，开发者可按自身形态选择接入方式：
 
-![第三方面板在负一屏中的效果](/resources/third-party-panel-preview.jpg)
+![开发者悬浮共建计划 · 推广海报](/resources/poster-developer.png)
 
 ### 1. Widget 面板
 
 Widget 面板把系统或第三方应用提供的小部件（Widget）添加到全局负一屏中，例如地图、天气、运动步数等。
 
-![Widget 面板](/resources/third-party-widget-panel.jpg)
+<img src="/resources/third-party-widget-effect.jpg" alt="Widget 面板效果" width="100%">
 
 - **使用方式**：进入「第三方面板」→「Widget 面板」，从列表选择要添加的 Widget 即可置于负一屏；左右滑动即可找到并使用。
 - **排序与尺寸**：支持长按拖拽排序、长按编辑大小。
@@ -25,7 +25,7 @@ Widget 面板把系统或第三方应用提供的小部件（Widget）添加到�
 
 网页面板在全局负一屏中嵌入任意网页，完全由用户自定义 URL，适合固定常用的网页工具或资料页（如豆包、千问、翻译、快递、游戏攻略、个人小抄、面试小抄等）。
 
-![网页面板在负一屏中的效果](/resources/third-party-widget-effect.jpg)
+<img src="/resources/web-panel-preview.jpg" alt="悬浮网页面板效果" width="100%">
 
 - **使用方式**：进入「第三方面板」→「网页面板」，添加自定义网址即可作为面板出现在负一屏，可在任意界面随拉随看。
 

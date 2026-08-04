@@ -4775,6 +4775,38 @@
         /* 关键字链向文档（外观不变，hover 显蓝） */
         .kw-link{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(0,0,0,.22);transition:color .15s ease,border-color .15s ease}
         .kw-link:hover{color:#007bff;border-bottom:1px solid #007bff}
+        /* 主内容区：开发者共建计划 · 三种第三方面板（图 + 文） */
+        .dev-panels{margin:46px 0 8px}
+        .dev-panels .dev-head{text-align:center;margin-bottom:26px}
+        .dev-panels .dev-head h2{font-size:24px;font-weight:600;color:#1a2233;margin:0 0 8px;letter-spacing:.5px}
+        .dev-panels .dev-head p{color:#5a6473;font-size:14.5px;line-height:1.7;margin:0 auto;max-width:700px}
+        .dev-panels .dev-head .dev-head-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:#fff;background:#007bff;text-decoration:none;font-size:14.5px;font-weight:600;padding:9px 22px;border-radius:999px;box-shadow:0 6px 16px rgba(0,123,255,.28);transition:transform .2s ease,box-shadow .2s ease}
+        .dev-panels .dev-head .dev-head-link .ar{transition:transform .2s ease}
+        .dev-panels .dev-head .dev-head-link:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,123,255,.36)}
+        .dev-panels .dev-head .dev-head-link:hover .ar{transform:translateX(4px)}
+        /* 开发者三面板：左小图 + 图下指示器 + 右文字（滚动切换） */
+        .dev-panels .devc{position:relative;max-width:853px;margin:0 auto;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:23px;box-shadow:0 8px 26px rgba(20,30,60,.08)}
+        .dev-panels .devc-track{position:relative}
+        .dev-panels .devc-slide{display:none}
+        .dev-panels .devc-slide.active{display:flex;gap:30px;align-items:center}
+        .dev-panels .devc-left{flex:0 0 409px;max-width:409px;text-align:center}
+        .dev-panels .devc-media{position:relative}
+        .dev-panels .devc-media img{width:100%;height:auto;max-height:905px;object-fit:contain;background:#f3f5f9;border-radius:12px;display:block;box-shadow:0 6px 20px rgba(20,30,60,.1)}
+        .dev-panels .devc-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+        .dev-panels .devc-dot{width:9px;height:9px;border-radius:50%;background:rgba(20,30,60,.22);cursor:pointer;transition:background .3s ease,transform .3s ease}
+        .dev-panels .devc-dot.active{background:#007bff;transform:scale(1.25)}
+        .dev-panels .devc-body{flex:1;min-width:0}
+        .dev-panels .devc-body .devc-tag{display:inline-block;font-size:12px;color:#007bff;background:rgba(0,123,255,.1);padding:3px 11px;border-radius:999px;margin-bottom:14px}
+        .dev-panels .devc-body h3{font-size:22px;font-weight:600;color:#1a2233;margin:0 0 12px}
+        .dev-panels .devc-body p{font-size:15px;color:#5a6473;line-height:1.8;margin:0 0 18px}
+        .dev-panels .devc-link{display:inline-flex;align-items:center;gap:5px;color:#007bff;text-decoration:none;font-size:14px;font-weight:600}
+        .dev-panels .devc-link .ar{transition:transform .2s ease}
+        .dev-panels .devc-link:hover .ar{transform:translateX(4px)}
+        .dev-panels .devc-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;color:#33415c;z-index:5;user-select:none}
+        .dev-panels .devc-arrow:hover{background:#fff}
+        .dev-panels .devc-prev{left:6px}
+        .dev-panels .devc-next{right:6px}
+        @media (max-width:767px){.dev-panels .devc-slide.active{flex-direction:column;gap:16px}.dev-panels .devc-left{flex:0 0 auto;max-width:261px}.dev-panels .devc-media img{height:auto}}
     </style>
 </head>
 <body>
@@ -5014,6 +5046,71 @@
          </div>-->
     </div>
     </div>
+    <!-- 开发者共建计划：三种第三方面板（图 + 文，整卡跳文档） -->
+    <section class="dev-panels">
+        <div class="container">
+            <div class="dev-head">
+                <h2>开放悬浮容器 · 三种第三方面板</h2>
+                <p>悬浮捷径 SoftCircle 不仅是一个效率工具，更是一个开放的悬浮容器。欢迎把你的 Widget、网页或原生 App 接入，随时随地在任意界面悬浮呈现。</p>
+                <a class="dev-head-link" href="docs/docs.html#basic/developer-program.md" target="_blank">查看完整「开发者悬浮共建计划」文档 <span class="ar">→</span></a>
+            </div>
+            <div class="devc" id="devCarousel">
+                <div class="devc-track">
+                    <div class="devc-slide active">
+                        <div class="devc-left">
+                            <div class="devc-media"><img src="./resources/third-party-widget-panel.jpg" alt="Widget 面板" loading="lazy"></div>
+                            <div class="devc-dots">
+                                <span class="devc-dot active" data-i="0"></span>
+                                <span class="devc-dot" data-i="1"></span>
+                                <span class="devc-dot" data-i="2"></span>
+                            </div>
+                        </div>
+                        <div class="devc-body">
+                            <span class="devc-tag">第三方内面板 ①</span>
+                            <h3>Widget 面板</h3>
+                            <p>把系统或第三方 Widget（地图 / 天气 / 运动步数）添加到全局负一屏，左右滑动即用。无需接入 SDK，开箱即用。</p>
+                            <a class="devc-link" href="docs/docs.html#basic/developer-program.md" target="_blank">了解接入 <span class="ar">→</span></a>
+                        </div>
+                    </div>
+                    <div class="devc-slide">
+                        <div class="devc-left">
+                            <div class="devc-media"><img src="./resources/third-party-widget-effect.jpg" alt="网页面板" loading="lazy"></div>
+                            <div class="devc-dots">
+                                <span class="devc-dot" data-i="0"></span>
+                                <span class="devc-dot active" data-i="1"></span>
+                                <span class="devc-dot" data-i="2"></span>
+                            </div>
+                        </div>
+                        <div class="devc-body">
+                            <span class="devc-tag">第三方内面板 ②</span>
+                            <h3>网页面板</h3>
+                            <p>在全局负一屏嵌入任意自定义 URL 网页（豆包 / 千问 / 翻译 / 攻略），随拉随看。无需接入 SDK，开箱即用。</p>
+                            <a class="devc-link" href="docs/docs.html#basic/developer-program.md" target="_blank">了解接入 <span class="ar">→</span></a>
+                        </div>
+                    </div>
+                    <div class="devc-slide">
+                        <div class="devc-left">
+                            <div class="devc-media"><img src="./resources/third-party-app-panel.jpg" alt="应用面板 / Native View 面板" loading="lazy"></div>
+                            <div class="devc-dots">
+                                <span class="devc-dot" data-i="0"></span>
+                                <span class="devc-dot" data-i="1"></span>
+                                <span class="devc-dot active" data-i="2"></span>
+                            </div>
+                        </div>
+                        <div class="devc-body">
+                            <span class="devc-tag">第三方内面板 ③</span>
+                            <h3>应用面板 / Native View</h3>
+                            <p>三方 App 提供原生视图，接入开源 SDK FloatYourApp 一句话悬浮你的 App，还可获得 Native 推荐位。</p>
+                            <a class="devc-link" href="docs/docs.html#basic/developer-program.md" target="_blank">了解接入 <span class="ar">→</span></a>
+                        </div>
+                    </div>
+                </div>
+                <span class="devc-arrow devc-prev" data-dir="-1">‹</span>
+                <span class="devc-arrow devc-next" data-dir="1">›</span>
+            </div>
+        </div>
+    </section>
+
     <!-- 优雅酷炫的设计交互模块 -->
     <section class="design-interaction-section">
         <div class="container">
@@ -7076,6 +7173,38 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('视频单曲循环已初始化，共', videoIframes.length, '个视频');
     console.log('使用 toggleAllVideoLoop(false) 可以禁用所有视频循环');
 });
+</script>
+<script>
+// 开发者三面板滚动切换（独立，避免与全局 initCarousel 冲突）
+(function () {
+    var root = document.getElementById('devCarousel');
+    if (!root) return;
+    var slides = root.querySelectorAll('.devc-slide');
+    var n = slides.length;
+    var cur = 0;
+    function show(i) {
+        cur = (i + n) % n;
+        slides.forEach(function (s, idx) { s.classList.toggle('active', idx === cur); });
+        root.querySelectorAll('.devc-dot').forEach(function (d) {
+            d.classList.toggle('active', parseInt(d.getAttribute('data-i'), 10) === cur);
+        });
+    }
+    root.querySelectorAll('.devc-dot').forEach(function (d) {
+        d.addEventListener('click', function () { show(parseInt(d.getAttribute('data-i'), 10)); });
+    });
+    root.querySelectorAll('.devc-arrow').forEach(function (a) {
+        a.addEventListener('click', function () { show(cur + parseInt(a.getAttribute('data-dir'), 10)); });
+    });
+    // 触摸滑动
+    var startX = null;
+    root.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+        startX = null;
+    });
+})();
 </script>
 </body>
 </html>

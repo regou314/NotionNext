@@ -1,0 +1,33 @@
+# SoftCircle 文档（MD 版）
+
+> 由 Nimbus 思路轻量复刻生成，与老文档系统共用同一套 Markdown 源，每页均直接可读。
+
+## Pages
+- [快速开始](https://softcircle.cn/docs/content/quick-start.md)
+- [终身会员免费计划](https://softcircle.cn/docs/content/basic/free-membership-plan.md)
+- [开发者悬浮共建计划](https://softcircle.cn/docs/content/basic/developer-program.md)
+- [悬浮球](https://softcircle.cn/docs/content/basic/floating-ball.md)
+- [扇形菜单](https://softcircle.cn/docs/content/basic/floating-fan-menu.md)
+- [条形菜单](https://softcircle.cn/docs/content/basic/floating-bar-menu.md)
+- [拖拽菜单](https://softcircle.cn/docs/content/basic/floating-drag-trigger.md)
+- [功能选择界面](https://softcircle.cn/docs/content/basic/function-selector.md)
+- [添加自定义小程序](https://softcircle.cn/docs/content/basic/smallprogram.md)
+- [自定义协议](https://softcircle.cn/docs/content/basic/custom-protocol.md)
+- [全局负一屏](https://softcircle.cn/docs/content/basic/global-minus-one.md)
+- [聚合搜索面板](https://softcircle.cn/docs/content/basic/panel-search.md)
+- [摄像头操控面板](https://softcircle.cn/docs/content/basic/panel-camera.md)
+- [聚合网页面板](https://softcircle.cn/docs/content/basic/panel-web.md)
+- [计算器面板](https://softcircle.cn/docs/content/basic/panel-calculator.md)
+- [剪切板面板](https://softcircle.cn/docs/content/basic/panel-clipboard.md)
+- [Widget 面板](https://softcircle.cn/docs/content/basic/panel-widget.md)
+- [网页面板](https://softcircle.cn/docs/content/basic/panel-third-web.md)
+- [应用面板 / Native View 面板](https://softcircle.cn/docs/content/basic/panel-nativeview.md)
+- [系统菜单入口](https://softcircle.cn/docs/content/basic/system-integration.md)
+- [通知栏菜单](https://softcircle.cn/docs/content/basic/system-notification.md)
+- [控制中心磁贴](https://softcircle.cn/docs/content/basic/system-control-center.md)
+- [小部件菜单](https://softcircle.cn/docs/content/basic/system-widget.md)
+- [应用程序快捷菜单](https://softcircle.cn/docs/content/basic/system-app-shortcut.md)
+- [桌面快捷方式](https://softcircle.cn/docs/content/basic/system-desktop-shortcut.md)
+- [权限说明](https://softcircle.cn/docs/content/basic/permission.md)
+- [隐私政策](https://softcircle.cn/docs/content/basic/privacy_policy.md)
+- [用户协议](https://softcircle.cn/docs/content/basic/user_agreement.md)

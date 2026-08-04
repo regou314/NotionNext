@@ -137,6 +137,7 @@ a:hover { text-decoration: underline; }
   align-items: flex-start;
 }
 
+/* ---- 侧栏 ---- */
 .sidebar {
   position: sticky;
   top: var(--header-h);
@@ -172,6 +173,21 @@ a:hover { text-decoration: underline; }
 .nav-link:hover { background: var(--accent-soft); color: var(--text); text-decoration: none; }
 .nav-link.active { background: var(--accent); color: #fff; font-weight: 600; }
 .nav-sublist { padding-left: 10px !important; border-left: 1px solid var(--border); margin: 2px 0; }
+
+/* 侧栏 / TOC 滚动条（复刻 Nimbus：6px 细条、透明轨道、滑块=前景色 20% 透明、圆角 3px、hover 加深） */
+.sidebar, .toc-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text) 20%, transparent) transparent;
+}
+.sidebar::-webkit-scrollbar, .toc-wrap::-webkit-scrollbar { width: 6px; height: 6px; }
+.sidebar::-webkit-scrollbar-track, .toc-wrap::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb, .toc-wrap::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text) 20%, transparent);
+  border-radius: 3px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover, .toc-wrap::-webkit-scrollbar-thumb:hover {
+  background: var(--text-soft);
+}
 
 /* ---- 主内容 ---- */
 .main {

@@ -1,5 +1,10 @@
 # 开发者悬浮共建计划
 
+<div style="background:#fff7e6;border:1px solid #ffd591;border-left:6px solid #fa8c16;border-radius:10px;padding:18px 22px;margin:8px 0 24px;">
+  <span style="display:inline-block;background:#fa8c16;color:#fff;font-size:13px;font-weight:700;line-height:1;padding:5px 10px;border-radius:6px;margin-bottom:12px;letter-spacing:1px;">引 导 语</span>
+  <p style="font-size:18px;font-weight:700;line-height:1.7;color:#ad4e00;margin:0;">大家都是把自己的产品做精做深。但是<strong style="color:#d4380d;">"进入产品"这个事是我们真有必要关心的</strong>——如果你的 app 或者网页<strong style="color:#d4380d;">一直都是悬浮的</strong>，比起用户点开桌面的 icon 意愿大多了，也会<strong style="color:#d4380d;">大大提升你的日活</strong>。</p>
+</div>
+
 悬浮捷径 SoftCircle 不仅是一个效率工具，更是一个**开放的悬浮容器**。我们面向第三方开发者发起「悬浮共建计划」，欢迎把你的 App、网站、Widget 或原生视图（Native View）接入进来，让它们能随时随地在任意界面悬浮呈现。
 
 ---

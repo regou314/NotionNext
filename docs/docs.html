@@ -53,6 +53,15 @@
         .page-nav h2{font-size:1rem;margin:1rem 0 0.5rem;color:#2c3e50;font-weight:500}
         .page-nav h3,.page-nav h4,.page-nav h5,.page-nav h6{font-size:0.875rem;margin:0.25rem 0;color:#6c757d}
     </style>
+    <script>
+      (function () {
+        // 保留老文档系统可手动访问的逃生通道：URL 带 ?legacy=1 时跳过重定向
+        if (/[?&]legacy(=|$)/.test(location.search)) return;
+        // 将老文档系统的访问重定向到新版文档系统，hash（#xxx.md）原样透传
+        var h = location.hash || '';
+        window.location.replace('../docs-mdx/' + h);
+      })();
+    </script>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-light">

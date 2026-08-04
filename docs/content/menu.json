@@ -2,7 +2,17 @@
     "menu": [
         {
             "title": "快速开始",
-            "path": "quick-start.md"
+            "path": "quick-start.md",
+            "children": [
+                {
+                    "title": "终身会员免费计划",
+                    "path": "basic/free-membership-plan.md"
+                },
+                {
+                    "title": "开发者共建计划",
+                    "path": "basic/developer-program.md"
+                }
+            ]
         },
         {
             "title": "悬浮入口",
@@ -30,6 +40,10 @@
                                 {
                                     "title": "添加自定义小程序",
                                     "path": "basic/smallprogram.md"
+                                },
+                                {
+                                    "title": "自定义协议",
+                                    "path": "basic/custom-protocol.md"
                                 }
                             ]
                         }

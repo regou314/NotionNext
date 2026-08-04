@@ -86,13 +86,31 @@ function buildSidebar(nodes, parentEl) {
   nodes.forEach(node => {
     const li = document.createElement('li');
     const hasChildren = node.children && node.children.length;
-    if (hasChildren && !node.path) {
+    if (hasChildren) {
+      // 所有父节点统一渲染为可折叠 <details>，标题右侧带箭头 chevron（仿 Nimbus）
       const details = document.createElement('details');
       details.className = 'nav-group';
       details.open = true;
       const summary = document.createElement('summary');
-      summary.className = 'nav-group-title';
-      summary.textContent = node.title;
+      if (node.path) {
+        // 分组自己也拥有页面：标题是可点击链接，点它跳页面；点箭头才展开/收起
+        const a = document.createElement('a');
+        a.className = 'nav-group-link';
+        a.href = '#' + node.path;
+        a.textContent = node.title;
+        a.dataset.path = node.path;
+        a.addEventListener('click', (e) => {
+          e.preventDefault();                 // 取消默认跳转与 details 折叠
+          location.hash = '#' + node.path;
+          closeSidebarMobile();
+        });
+        summary.appendChild(a);
+      } else {
+        const span = document.createElement('span');
+        span.className = 'nav-group-label';
+        span.textContent = node.title;
+        summary.appendChild(span);
+      }
       details.appendChild(summary);
       const ul = document.createElement('ul');
       ul.className = 'nav-group-list';
@@ -111,18 +129,12 @@ function buildSidebar(nodes, parentEl) {
         closeSidebarMobile();
       });
       li.appendChild(a);
-      if (hasChildren) {
-        const ul = document.createElement('ul');
-        ul.className = 'nav-sublist';
-        buildSidebar(node.children, ul);
-        li.appendChild(ul);
-      }
     }
     parentEl.appendChild(li);
   });
 }
 function setActive(path) {
-  document.querySelectorAll('.nav-link').forEach(a => {
+  document.querySelectorAll('.nav-link, .nav-group-link').forEach(a => {
     a.classList.toggle('active', a.dataset.path === path);
   });
 }

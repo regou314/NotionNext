@@ -152,15 +152,45 @@ a:hover { text-decoration: underline; }
 .sidebar ul { list-style: none; margin: 0; padding: 0; }
 .sidebar > ul > li { margin: 2px 0; }
 
+/* 分组：统一可折叠；展开标识符（箭头 chevron）固定在标题最右侧，仿 Nimbus 官方 */
 .nav-group > summary {
+  display: flex;
+  align-items: center;
   cursor: pointer;
   font-weight: 600;
   padding: 6px 8px;
   border-radius: 6px;
   color: var(--text);
   user-select: none;
+  list-style: none;                 /* Firefox：去掉默认左侧三角 */
 }
+.nav-group > summary::-webkit-details-marker { display: none; }   /* Safari/Chrome：去掉左侧默认三角 */
 .nav-group > summary:hover { background: var(--accent-soft); }
+
+/* 标题文字 / 链接：占满左侧空间，箭头被推到最右 */
+.nav-group-label,
+.nav-group-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.nav-group-link.active { color: var(--accent); font-weight: 600; }
+
+/* 右侧箭头：折叠时朝右 ›，展开时朝下 ⌄ */
+.nav-group > summary::after {
+  content: "";
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  opacity: .55;
+  transform: rotate(-45deg);        /* 朝右 */
+  transition: transform .15s ease;
+}
+.nav-group[open] > summary::after { transform: rotate(45deg); }    /* 朝下 */
 .nav-group-list { margin: 2px 0 6px; padding-left: 12px !important; border-left: 1px solid var(--border); }
 
 .nav-link {

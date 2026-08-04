@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" font-family="'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif">
+  <!-- 卡片背景 -->
+  <rect x="8" y="8" width="904" height="564" rx="12" fill="#ffffff" stroke="#eaecef" stroke-width="1"/>
+
+  <!-- 标题 -->
+  <text x="460" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#1a202c">悬浮捷径 SoftCircle · 功能与入口总览</text>
+
+  <!-- 连线（先画，节点后覆盖） -->
+  <g stroke="#cbd5e0" stroke-width="1.5" fill="none">
+    <!-- 左：悬浮入口主干 -->
+    <line x1="240" y1="98" x2="240" y2="321"/>
+    <line x1="240" y1="141" x2="206" y2="141"/>
+    <line x1="240" y1="321" x2="206" y2="321"/>
+    <!-- 悬浮球子节点总线 -->
+    <line x1="240" y1="129" x2="240" y2="249"/>
+    <line x1="240" y1="129" x2="250" y2="129"/>
+    <line x1="240" y1="169" x2="250" y2="169"/>
+    <line x1="240" y1="209" x2="250" y2="209"/>
+    <line x1="240" y1="249" x2="250" y2="249"/>
+    <!-- 全局负一屏子节点总线 -->
+    <line x1="240" y1="309" x2="240" y2="509"/>
+    <line x1="240" y1="309" x2="250" y2="309"/>
+    <line x1="240" y1="349" x2="250" y2="349"/>
+    <line x1="240" y1="389" x2="250" y2="389"/>
+    <line x1="240" y1="429" x2="250" y2="429"/>
+    <line x1="240" y1="469" x2="250" y2="469"/>
+    <line x1="240" y1="509" x2="250" y2="509"/>
+    <!-- 右：系统菜单入口主干 -->
+    <line x1="680" y1="98" x2="680" y2="390"/>
+  </g>
+
+  <!-- 功能选择界面 → 各系统菜单入口（跨树公共配置关系，虚线） -->
+  <g stroke="#e0a800" stroke-width="1.6" stroke-dasharray="6 4" fill="none">
+    <line x1="440" y1="249" x2="500" y2="150"/>
+    <line x1="440" y1="249" x2="500" y2="210"/>
+    <line x1="440" y1="249" x2="500" y2="270"/>
+    <line x1="440" y1="249" x2="500" y2="330"/>
+    <line x1="440" y1="249" x2="500" y2="390"/>
+  </g>
+
+  <!-- 左列：悬浮入口 -->
+  <g>
+    <rect x="40" y="58" width="400" height="40" rx="8" fill="#007bff"/>
+    <text x="240" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">悬浮入口</text>
+
+    <rect x="56" y="120" width="150" height="42" rx="8" fill="#e7f1ff" stroke="#007bff" stroke-width="1.5"/>
+    <text x="131" y="146" text-anchor="middle" font-size="15" font-weight="600" fill="#1a202c">悬浮球</text>
+
+    <rect x="250" y="112" width="190" height="34" rx="6" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="345" y="134" text-anchor="middle" font-size="14" fill="#333">扇形菜单</text>
+    <rect x="250" y="152" width="190" height="34" rx="6" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="345" y="174" text-anchor="middle" font-size="14" fill="#333">条形菜单</text>
+    <rect x="250" y="192" width="190" height="34" rx="6" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="345" y="214" text-anchor="middle" font-size="14" fill="#333">拖拽菜单</text>
+    <rect x="250" y="232" width="190" height="34" rx="6" fill="#fff3cd" stroke="#e0a800"/>
+    <text x="345" y="254" text-anchor="middle" font-size="14" font-weight="600" fill="#333">功能选择界面</text>
+
+    <rect x="56" y="300" width="150" height="42" rx="8" fill="#e7f1ff" stroke="#007bff" stroke-width="1.5"/>
+    <text x="131" y="326" text-anchor="middle" font-size="15" font-weight="600" fill="#1a202c">全局负一屏</text>
+
+    <rect x="250" y="292" width="190" height="34" rx="6" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="345" y="314" text-anchor="middle" font-size="14" fill="#333">聚合搜索面板</text>
+    <rect x="250" y="332" width="190" height="34" rx="6" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="345" y="354" text-anchor="middle" font-size="14" fill="#333">摄像头操控面板</text>
+    <rect x="250" y="372" width="190" height="34" rx="6" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="345" y="394" text-anchor="middle" font-size="14" fill="#333">聚合网页面板</text>
+    <rect x="250" y="412" width="190" height="34" rx="6" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="345" y="434" text-anchor="middle" font-size="14" fill="#333">计算器面板</text>
+    <rect x="250" y="452" width="190" height="34" rx="6" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="345" y="474" text-anchor="middle" font-size="14" fill="#333">剪切板面板</text>
+    <rect x="250" y="492" width="190" height="34" rx="6" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="345" y="514" text-anchor="middle" font-size="14" fill="#333">第三方面板</text>
+  </g>
+
+  <!-- 右列：系统菜单入口 -->
+  <g>
+    <rect x="480" y="58" width="400" height="40" rx="8" fill="#007bff"/>
+    <text x="680" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">系统菜单入口</text>
+
+    <rect x="500" y="130" width="360" height="40" rx="8" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="680" y="155" text-anchor="middle" font-size="14" fill="#333">通知栏菜单</text>
+    <rect x="500" y="190" width="360" height="40" rx="8" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="680" y="215" text-anchor="middle" font-size="14" fill="#333">控制中心磁贴</text>
+    <rect x="500" y="250" width="360" height="40" rx="8" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="680" y="275" text-anchor="middle" font-size="14" fill="#333">小部件菜单</text>
+    <rect x="500" y="310" width="360" height="40" rx="8" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="680" y="335" text-anchor="middle" font-size="14" fill="#333">应用快捷菜单</text>
+    <rect x="500" y="370" width="360" height="40" rx="8" fill="#ffffff" stroke="#adb5bd"/>
+    <text x="680" y="395" text-anchor="middle" font-size="14" fill="#333">桌面快捷方式</text>
+  </g>
+
+  <!-- 图例 -->
+  <text x="460" y="548" text-anchor="middle" font-size="13" fill="#6c757d">「功能选择界面」是公共配置模块：既为悬浮菜单（扇形 / 条形 / 拖拽）配置功能，</text>
+  <text x="460" y="568" text-anchor="middle" font-size="13" fill="#6c757d">也为系统菜单各入口（通知栏 / 控制中心 / 小部件 / 应用快捷 / 桌面）配置功能（橙虚线）。</text>
+</svg>

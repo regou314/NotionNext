@@ -9,6 +9,10 @@ SoftCircle 的所有功能围绕**两大入口**展开：
 
 下面按这个主干做快速介绍。
 
+![悬浮捷径 SoftCircle 功能与入口总览](/resources/architecture-overview.svg)
+
+> 上图按「悬浮入口 / 系统菜单入口」两大主干，串起了悬浮球、全局负一屏与各系统级入口下的功能模块。
+
 ## 安装
 
 您可以通过以下方式安装悬浮捷径SoftCircle：

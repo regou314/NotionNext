@@ -1,6 +1,6 @@
 # SoftCircle 文档（MD 版）
 
-> 由 Nimbus 思路轻量复刻生成，与老文档系统共用同一套 Markdown 源，每页均直接可读。
+> 悬浮捷径 SoftCircle 官方使用指南，与老文档系统共用同一套 Markdown 源，每页均直接可读。
 
 ## Pages
 - [快速开始](https://softcircle.cn/docs/content/quick-start.md)

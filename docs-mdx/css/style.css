@@ -9,6 +9,8 @@
   --accent-soft: #eff4ff;
   --code-bg: #f6f8fa;
   --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --scrollbar: rgba(31,35,40,.2);
+  --scrollbar-hover: rgba(31,35,40,.35);
   --sidebar-w: 290px;
   --toc-w: 240px;
   --header-h: 60px;
@@ -28,11 +30,17 @@
   --accent-soft: #15233b;
   --code-bg: #161b22;
   --shadow: 0 1px 3px rgba(0,0,0,.4);
+  --scrollbar: rgba(230,237,243,.22);
+  --scrollbar-hover: rgba(230,237,243,.4);
 }
 
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { scroll-behavior: auto !important; }
+}
 html, body {
   margin: 0;
   padding: 0;
@@ -156,7 +164,7 @@ a:hover { text-decoration: underline; }
 .sidebar ul { list-style: none; margin: 0; padding: 0; }
 .sidebar > ul > li { margin: 2px 0; }
 
-/* 分组：统一可折叠；展开标识符（箭头 chevron）固定在标题最右侧，仿 Nimbus 官方 */
+/* 分组：统一可折叠；展开标识符（箭头 chevron）固定在标题最右侧 */
 .nav-group > summary {
   display: flex;
   align-items: center;
@@ -208,19 +216,19 @@ a:hover { text-decoration: underline; }
 .nav-link.active { background: var(--accent); color: #fff; font-weight: 600; }
 .nav-sublist { padding-left: 10px !important; border-left: 1px solid var(--border); margin: 2px 0; }
 
-/* 侧栏 / TOC 滚动条（复刻 Nimbus：6px 细条、透明轨道、滑块=前景色 20% 透明、圆角 3px、hover 加深） */
+/* 侧栏 / TOC 滚动条（6px 细条、透明轨道、滑块=前景色 20% 透明、圆角 3px、hover 加深） */
 .sidebar, .toc-wrap {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--text) 20%, transparent) transparent;
+  scrollbar-color: var(--scrollbar) transparent;
 }
 .sidebar::-webkit-scrollbar, .toc-wrap::-webkit-scrollbar { width: 6px; height: 6px; }
 .sidebar::-webkit-scrollbar-track, .toc-wrap::-webkit-scrollbar-track { background: transparent; }
 .sidebar::-webkit-scrollbar-thumb, .toc-wrap::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--text) 20%, transparent);
+  background: var(--scrollbar);
   border-radius: 3px;
 }
 .sidebar::-webkit-scrollbar-thumb:hover, .toc-wrap::-webkit-scrollbar-thumb:hover {
-  background: var(--text-soft);
+  background: var(--scrollbar-hover);
 }
 
 /* ---- 主内容 ---- */

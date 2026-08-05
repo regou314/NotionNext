@@ -87,7 +87,7 @@ function buildSidebar(nodes, parentEl) {
     const li = document.createElement('li');
     const hasChildren = node.children && node.children.length;
     if (hasChildren) {
-      // 所有父节点统一渲染为可折叠 <details>，标题右侧带箭头 chevron（仿 Nimbus）
+      // 所有父节点统一渲染为可折叠 <details>，标题右侧带箭头 chevron
       const details = document.createElement('details');
       details.className = 'nav-group';
       details.open = true;
@@ -219,10 +219,16 @@ async function loadPage(path) {
   try {
     configureMarked();
     await waitMarked();
-    const res = await fetch(CONTENT_BASE + path, { cache: 'no-cache' });
+    const res = await fetch(CONTENT_BASE + path);
     if (!res.ok) throw new Error('页面加载失败 (' + res.status + ')');
     const { fm, body } = parseFm(await res.text());
-    document.getElementById('content').innerHTML = marked.parse(body);
+    const contentEl = document.getElementById('content');
+    contentEl.innerHTML = marked.parse(body);
+    // 图片懒加载 + 异步解码：首屏只加载可见图，滚动到才加载（对含大图的页尤其重要）
+    contentEl.querySelectorAll('img').forEach(img => {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    });
     const title = menuPath[path] || fm.title || firstH1(body) || '文档';
     const description = fm.description || firstParagraph(body) || '';
     document.title = title + ' · ' + SITE.name;

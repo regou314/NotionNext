@@ -1,4 +1,4 @@
-// 生成 Nimbus 风格 agent surfaces（一次性）。直接复用老文档系统的 docs/content/menu.json + 扁平 .md，不另存内容。
+// 生成 agent surfaces（一次性）。直接复用老文档系统的 docs/content/menu.json + 扁平 .md，不另存内容。
 // 用法：node docs-mdx/scripts/gen.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -76,7 +76,7 @@ console.log('  ✓ search-index.json');
 
 // 2) llms.txt（链接到公开的原始 .md）
 let llms = `# SoftCircle 文档（MD 版）\n\n`;
-llms += `> 由 Nimbus 思路轻量复刻生成，与老文档系统共用同一套 Markdown 源，每页均直接可读。\n\n`;
+llms += `> 悬浮捷径 SoftCircle 官方使用指南，与老文档系统共用同一套 Markdown 源，每页均直接可读。\n\n`;
 llms += `## Pages\n`;
 for (const p of pages) {
   llms += `- [${p.title}](${BASE}/${p.path})\n`;

@@ -93,8 +93,8 @@ Widget 面板把系统或第三方应用提供的小部件（Widget）添加到�
 
 ## 加入共建交流群
 
-如果你有想法、想参与悬浮共建计划，欢迎扫码加入「悬浮捷径 SoftCircle」微信群一起交流：
+如果你有想法、想参与悬浮共建计划，欢迎扫码添加「悬浮捷径 SoftCircle」微信好友一起交流：
 
-![悬浮捷径 SoftCircle 微信群二维码](/resources/qr_wechat_group.jpg)
+![悬浮捷径 SoftCircle 微信二维码](/resources/qr_wechat_group.jpg)
 
-> 该二维码 7 天内（8 月 11 日前）有效，过期后请重新获取最新二维码。
+> 该二维码 7 天内（8 月 17 日前）有效，过期后请重新获取最新二维码。

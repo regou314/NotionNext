@@ -1,100 +1,92 @@
-# 开发者悬浮共建计划
+# 把你的网页 / App，挂成安卓的"常驻入口"：网页免 SDK，原生三步接入
 
-<div style="background:#fff7e6;border:1px solid #ffd591;border-left:6px solid #fa8c16;border-radius:10px;padding:18px 22px;margin:8px 0 24px;">
-  <span style="display:inline-block;background:#fa8c16;color:#fff;font-size:13px;font-weight:700;line-height:1;padding:5px 10px;border-radius:6px;margin-bottom:12px;letter-spacing:1px;">引 导 语</span>
-  <p style="font-size:18px;font-weight:700;line-height:1.7;color:#ad4e00;margin:0;">大家都是把自己的产品做精做深。但是<strong style="color:#d4380d;">"进入产品"这个事是我们真有必要关心的</strong>——如果你的 app 或者网页<strong style="color:#d4380d;">一直都是悬浮的</strong>，比起用户点开桌面的 icon 意愿大多了，也会<strong style="color:#d4380d;">大大提升你的日活</strong>。</p>
-</div>
+> 悬浮捷径 SoftCircle 是一个迭代了 10 年的开放悬浮容器。本文只讲一件事：怎么用最低成本，让你的产品多一个"始终在用户眼前"的入口。
 
-悬浮捷径 SoftCircle 不仅是一个效率工具，更是一个**开放的悬浮容器**。我们面向第三方开发者发起「悬浮共建计划」，欢迎把你的 App、网站、Widget 或原生视图（Native View）接入进来，让它们能随时随地在任意界面悬浮呈现。
+你花几个月打磨产品，用户装完之后，大部分时间却在手机里吃灰。不是产品不好——是"打开它"这个动作，成本太高了。
+
+如果用户不用回到桌面、不用点图标，划一下负一屏就能用上你的功能，会怎样？
+
+悬浮捷径 SoftCircle 已经把这个可能性做完了。它是一个开放的悬浮容器：能把任意内容（App、网页、Widget、原生视图）承载到自身的全局负一屏里，在任意界面悬浮呈现、呼之即来。你要做的，只是选一种方式接进来。
 
 ---
 
-## 第三方面板（共建内容总览）
+## 三种接法，按成本选
 
-全局负一屏中的「第三方面板」是接入第三方内容的统一入口，与五大内置面板同级。它包含以下三类面板，开发者可按自身形态选择接入方式：
+全局负一屏里的「第三方面板」是接入的统一入口，与五大内置面板同级。按你内容的形态，成本从零到三步：
 
 ![开发者悬浮共建计划 · 推广海报](/resources/poster-developer.png)
 
-### 1. Widget 面板
+### 1. 网页 / Widget：零成本，免 SDK 开箱即用
 
-Widget 面板把系统或第三方应用提供的小部件（Widget）添加到全局负一屏中，例如地图、天气、运动步数等。
+这是最省事的一条路，适合绝大多数场景：
 
-<img src="/resources/third-party-widget-effect.jpg" alt="Widget 面板效果" width="100%">
+- **网页面板**：在负一屏嵌入任意网页（自定义 URL），比如你的落地页、活动页、工具页、攻略页。用户随拉随看。
 
-- **使用方式**：进入「第三方面板」→「Widget 面板」，从列表选择要添加的 Widget 即可置于负一屏；左右滑动即可找到并使用。
-- **排序与尺寸**：支持长按拖拽排序、长按编辑大小。
+  <img src="/resources/web-panel-preview.jpg" alt="悬浮网页面板效果" width="100%">
 
-> 💡 提示：Widget 面板**无需接入 SDK**，开箱即用。
+- **Widget 面板**：把系统或第三方小部件（地图、天气、步数等）直接放进负一屏，长按可排序、调尺寸。
 
-### 2. 网页面板
+  <img src="/resources/third-party-widget-effect.jpg" alt="Widget 面板效果" width="100%">
 
-网页面板在全局负一屏中嵌入任意网页，完全由用户自定义 URL，适合固定常用的网页工具或资料页（如豆包、千问、翻译、快递、游戏攻略、个人小抄、面试小抄等）。
+两者都由**用户自己添加**，你不用写任何接入代码。
 
-<img src="/resources/web-panel-preview.jpg" alt="悬浮网页面板效果" width="100%">
+> 💡 网页和 Widget 均**免 SDK、开箱即用**——把你现成的 URL 或系统部件放上来就行。
 
-- **使用方式**：进入「第三方面板」→「网页面板」，添加自定义网址即可作为面板出现在负一屏，可在任意界面随拉随看。
+### 2. 原生视图（Native View）：三步接入，Cursor Skill 辅助
 
-> 💡 提示：网页面板**无需接入 SDK**，开箱即用。
+如果你想让 App 的原生界面也悬浮进负一屏，需要接入开源 SDK [FloatYourApp](https://github.com/SoftCircle314/FloatYourApp)。不是一句魔法，是清楚的三步：
 
-### 3. 应用面板 / Native View 面板
+1. **加依赖**：引入内嵌 `maven-repo/` 的 `implementation "com.softcircle.cardwidget:cardwidget-client:0.1.0"`
+2. **注册面板工厂**：在 `Application.onCreate` 用 `CardWidgetClient.installPanels` DSL 声明你的面板
+3. **声明 XML**：基于 `res/xml/card_widget_info_default.xml`，宿主扫描时不拉起进程
 
-应用面板（Native View 面板）由三方应用提供原生视图（Native View），例如「秒表演示」「运营演示」等，可作为独立面板出现在全局负一屏中。
+仓库自带 **Cursor Skill**，能按"依赖 → XML → installPanels → 验证"自动改你的工程，省掉手工对照。
+
+> 💡 接的是专有 AAR（binary only），Demo、文档与 Skill 全开源。详细见 [快速接入](https://github.com/SoftCircle314/FloatYourApp/blob/main/docs/cardwidget/quickstart.md)。
 
 ![应用面板](/resources/third-party-app-panel.jpg)
 
-- **使用方式**：进入「第三方面板」→「应用面板」，选择已接入的三方应用面板即可置于负一屏。
+---
 
-应用面板 / Native View 面板需要**接入 SDK**，开源地址为 [github.com/SoftCircle314/FloatYourApp](https://github.com/SoftCircle314/FloatYourApp)，**自带 skill，一句话接入即可悬浮你的 App**。
+## 不写一行代码，也能拿到一个"常驻入口"
 
-> 💡 提示：接入 SDK 后，三方应用的视图（View）即可在负一屏中呈现——此时悬浮捷径 SoftCircle 本身可被当作一个「悬浮的展现容器」，承载第三方应用的内容。相比之下，Widget 面板、网页面板均**无需接入 SDK**，开箱即用。
+这是最容易被忽略、却最划算的一条：
+
+把你常用的**落地页、活动页、工具页**，通过「网页面板」免费嵌进用户的负一屏——**零成本、免 SDK**。你的获客页、活动页，从此不用等用户主动来找，而是永远挂在他划一下就能看到的界面上。
+
+对用户来说，它是一个顺手的格子；对你来说，它是一个永远在线的入口。
 
 ---
 
-## 给开发者的接入指引
+## 为什么值得接：触达步骤从 3 降到 1
 
-| 你的内容形态 | 接入方式 | 是否需要 SDK |
-| --- | --- | --- |
-| Widget（系统/第三方小部件） | 用户直接添加，开箱即用 | 否 |
-| 网页 / 自定义 URL | 用户自定义 URL，开箱即用 | 否 |
-| 原生视图 / Native View（App） | 接入开源 SDK [FloatYourApp](https://github.com/SoftCircle314/FloatYourApp) | 是（一句话接入） |
+悬浮捷径 SoftCircle 本质上是你产品的**第二触点**：
 
----
+- **触达更短**：用户不用回到你的 App 主页，在当前界面划一下负一屏就能呼出你的功能；
+- **常驻系统层**：你的内容获得一个全局悬浮位，不再依赖用户主动打开 App；
+- **形态全覆盖**：网页、Widget、原生视图，接入即共享这份全局悬浮能力。
 
-## 给开发者朋友的免费资源
-
-- **免费微网页**：通过「网页面板」即可把你的网页**免费**嵌入全局负一屏——无需接入 SDK、开箱即用。把你常用的活动页、工具页、攻略页放上来，零成本就能获得一个常驻的悬浮入口。
-
-## 推荐位：共赢，所以不吝啬
-
-悬浮捷径 SoftCircle 为参与悬浮共建的开发者准备了**推荐位**，让优质内容被更多用户看见。这是一项**共赢计划**，所以我们目前的推荐位**很慷慨、不吝啬**：
-
-- **App 内推荐位**：在悬浮捷径 SoftCircle 的 App 里——例如用户在**添加面板**时，就会看到我们推荐的第三方内容。你的面板或原生视图，有机会出现在这里，被海量用户在「添加面板」时直接发现。
-- **官网推荐位**：在 SoftCircle 官网（softcircle.cn）上，我们也设有推荐位，对优质共建内容给予展示与署名。
-
-> 💡 提示：只要你的内容接入并达到基本质量，就有机会同时获得 **App 内 + 官网** 的双重推荐曝光。我们更愿意把曝光分享给共建伙伴，而不是藏着。
+说白了，触达从"回桌面找图标"的 3 步，降到"划一下负一屏"的 1 步。多一个入口，就多一次被用的机会——真正发光的是你自己的产品，悬浮捷径只是那个容器。
 
 ---
 
-## 为什么悬浮捷径 SoftCircle 对开发者有帮助？
+## 两处展示位，达标即上
 
-悬浮捷径 SoftCircle 本质上是一个**悬浮容器**：它把三方 App、三方网站的界面、Native View、Widget 都能集成到自身之上，并让它们**随时随地在任意界面悬浮出来，呼之则来，挥之则去**。
+接进来的优质内容，有机会出现在两个地方，不藏私：
 
-换句话说，悬浮捷径 SoftCircle 相当于是你 App 的一个**附属入口 / 第二触点**——
+- **App 内展示位**：用户在「添加面板」时，就能看到推荐的第三方内容——你的面板或原生视图可能被海量用户直接发现。
+- **官网展示位**：softcircle.cn 上设有共建专区，对优质内容给予展示与署名。
 
-- **触达更短**：用户无需回到你的 App 主页，在当前界面即可随时呼出你的功能；
-- **常驻系统层**：你的内容获得了一个全局悬浮展示位，不再依赖用户主动打开 App；
-- **形态全覆盖**：无论是 App、网页还是 Widget，只要接入，就能共享 SoftCircle 的全局悬浮能力。
-
-这是一项**绝对能提升开发者产品体验**的服务。想象一下：如果你的 App 或网页**始终悬浮**在用户当前界面之上，远比"打开浏览器看你的网站"或"点开桌面图标进你的 App"这种主动操作意愿大得多——用户触达成本越低，就越容易**提升日活（DAU）**。说到底，悬浮捷径 SoftCircle 只是提供了一个**悬浮的容器**而已，真正发光的是你自己的产品。
-
-> 💡 提示：参与悬浮共建计划的开发者，其接入内容有机会随 SoftCircle 一起被更多用户使用；优质集成还会在官网展示并署名（参考 [终身会员免费计划](../basic/free-membership-plan.md) 的优质内容激励）。
+> 💡 内容接入并达到基本质量，即有机会同时获得 App 内 + 官网的双重曝光。
 
 ---
 
-## 加入共建交流群
+## 怎么开始
 
-如果你有想法、想参与悬浮共建计划，欢迎扫码添加「悬浮捷径 SoftCircle」微信好友一起交流：
+三种方式任选，不用先加微信：
+
+- **GitHub**：在 [FloatYourApp](https://github.com/SoftCircle314/FloatYourApp) 提 Issue / PR，或按 quickstart 自己先跑通 Demo
+- **邮箱**：把你的接入想法或面板计划发到 **softcircle@foxmail.com**
+- **交流群**：扫码加「悬浮捷径 SoftCircle」微信好友一起聊
 
 ![悬浮捷径 SoftCircle 微信二维码](/resources/qr_wechat_group.jpg)
-
-> 该二维码 7 天内（8 月 17 日前）有效，过期后请重新获取最新二维码。

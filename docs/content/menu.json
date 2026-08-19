@@ -125,6 +125,10 @@
             "path": "basic/permission.md"
         },
         {
+            "title": "账号与数据删除",
+            "path": "basic/account-deletion.md"
+        },
+        {
             "title": "隐私政策",
             "path": "basic/privacy_policy.md"
         },

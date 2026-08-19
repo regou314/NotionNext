@@ -5,7 +5,7 @@
 ## Pages
 - [快速开始](https://softcircle.cn/docs/content/quick-start.md)
 - [终身会员免费计划](https://softcircle.cn/docs/content/basic/free-membership-plan.md)
-- [开发者悬浮共建计划](https://softcircle.cn/docs/content/basic/developer-program.md)
+- [开发者接入：挂个常驻入口](https://softcircle.cn/docs/content/basic/developer-program.md)
 - [悬浮球](https://softcircle.cn/docs/content/basic/floating-ball.md)
 - [扇形菜单](https://softcircle.cn/docs/content/basic/floating-fan-menu.md)
 - [条形菜单](https://softcircle.cn/docs/content/basic/floating-bar-menu.md)
@@ -29,5 +29,6 @@
 - [应用程序快捷菜单](https://softcircle.cn/docs/content/basic/system-app-shortcut.md)
 - [桌面快捷方式](https://softcircle.cn/docs/content/basic/system-desktop-shortcut.md)
 - [权限说明](https://softcircle.cn/docs/content/basic/permission.md)
+- [账号与数据删除](https://softcircle.cn/docs/content/basic/account-deletion.md)
 - [隐私政策](https://softcircle.cn/docs/content/basic/privacy_policy.md)
 - [用户协议](https://softcircle.cn/docs/content/basic/user_agreement.md)

@@ -13,12 +13,12 @@ window.ROOM_DATA = (function () {
         { url: 'assets/rooms/city-view.png', label: '窗外视野' },
         { url: 'assets/rooms/bathroom.png', label: '卫浴' }
       ],
-      price: 600000,
-      priceText: '600,000',
+      price: 580000,
+      priceText: '580,000',
       originalPrice: 0,
       originalPriceText: '',
       area: 22,
-      bed: '1.2m 单人床',
+      bed: '1.6m 单人床',
       capacity: '1 人',
       breakfast: '可到前台咨询',
       cancel: '预订前请与酒店确认',
@@ -38,12 +38,12 @@ window.ROOM_DATA = (function () {
         { url: 'assets/rooms/city-view.png', label: '阳台视野' },
         { url: 'assets/rooms/bathroom.png', label: '卫浴' }
       ],
-      price: 700000,
-      priceText: '700,000',
+      price: 680000,
+      priceText: '680,000',
       originalPrice: 0,
       originalPriceText: '',
       area: 24,
-      bed: '1.2m 单人床',
+      bed: '1.6m 单人床',
       capacity: '1 人',
       breakfast: '可到前台咨询',
       cancel: '预订前请与酒店确认',
@@ -63,8 +63,8 @@ window.ROOM_DATA = (function () {
         { url: 'assets/rooms/city-view.png', label: '窗外视野' },
         { url: 'assets/rooms/bathroom.png', label: '卫浴' }
       ],
-      price: 800000,
-      priceText: '800,000',
+      price: 780000,
+      priceText: '780,000',
       originalPrice: 0,
       originalPriceText: '',
       area: 28,
@@ -88,8 +88,8 @@ window.ROOM_DATA = (function () {
         { url: 'assets/rooms/city-view.png', label: '阳台视野' },
         { url: 'assets/rooms/bathroom.png', label: '卫浴' }
       ],
-      price: 900000,
-      priceText: '900,000',
+      price: 880000,
+      priceText: '880,000',
       originalPrice: 0,
       originalPriceText: '',
       area: 30,
@@ -98,7 +98,7 @@ window.ROOM_DATA = (function () {
       breakfast: '可到前台咨询',
       cancel: '预订前请与酒店确认',
       tags: ['独立阳台', '双人入住', '免费 Wi-Fi'],
-      facilities: ['独立阳台', '空调', '独立卫浴', '免费 Wi-Fi', '液晶电视', '迷你冰箱'],
+      facilities: ['独立阳台', '空调', '独立卫浴', '免费 Wi-Fi', '液晶电视'],
       description: '房间连接独立阳台，白天可自然采光，适合两位旅客入住。具体配置以酒店现场为准。'
     }
   ];

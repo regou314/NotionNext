@@ -123,6 +123,32 @@ h1, h2, p { margin: 0; }
 }
 .hero-meta-dot { margin: 0 7px; color: rgba(255, 255, 255, 0.5); }
 
+.hotel-service {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 14px 16px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(31, 42, 45, 0.05);
+}
+.hotel-service-label {
+  margin-bottom: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e9f3f0;
+  color: #2b7a70;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.hotel-service-text {
+  color: #4f5e60;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .category-scroll { width: 100%; margin-top: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .category-scroll::-webkit-scrollbar { display: none; }
 .category-list { display: flex; width: max-content; padding: 0 16px; }

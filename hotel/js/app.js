@@ -115,7 +115,8 @@
   function renderHome() {
     // 静态酒店信息
     document.querySelector('.hero-title').textContent = HOTEL.name;
-    document.querySelector('.hero-address').textContent = HOTEL.address;
+    var addressText = document.querySelector('.hotel-address-text');
+    if (addressText) addressText.textContent = HOTEL.address;
     document.querySelector('.hero-brand').textContent = 'CLOUD HOTEL · ' + HOTEL.city.toUpperCase();
     document.querySelector('.rating-score').textContent = HOTEL.city;
     document.querySelector('.rating-text').textContent = HOTEL.country;
@@ -319,8 +320,14 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function start() {
     bindEvents();
     render();
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
 })();

@@ -51,7 +51,7 @@ h1, h2, p { margin: 0; }
 
 .hero {
   position: relative;
-  padding: 20px 18px 28px;
+  padding: 16px 18px 26px;
   background: linear-gradient(135deg, #0f4c5c 0%, #176b6a 58%, #2a8880 100%);
   border-radius: 0 0 22px 22px;
   overflow: hidden;
@@ -97,23 +97,13 @@ h1, h2, p { margin: 0; }
   position: relative;
   z-index: 1;
   display: block;
-  margin-top: 14px;
+  margin-top: 8px;
   color: #fff;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: 1px;
 }
-.hero-address {
-  position: relative;
-  z-index: 1;
-  display: block;
-  margin-top: 6px;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 13px;
-  line-height: 1.55;
-  word-break: break-all;
-}
-.hero-meta { position: relative; z-index: 1; display: flex; align-items: center; margin-top: 14px; }
+.hero-meta { position: relative; z-index: 1; display: flex; align-items: center; margin-top: 10px; }
 .hero-meta-item {
   padding: 5px 9px;
   border-radius: 999px;
@@ -123,33 +113,86 @@ h1, h2, p { margin: 0; }
 }
 .hero-meta-dot { margin: 0 7px; color: rgba(255, 255, 255, 0.5); }
 
-.hotel-service {
+.hotel-info {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin: -16px 16px 0;
+  padding: 12px;
+  position: relative;
+  z-index: 2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(31, 42, 45, 0.08);
+}
+.hotel-info-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hotel-info-block,
+.hotel-address-link {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin: 14px 16px 0;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 12px rgba(31, 42, 45, 0.05);
 }
-.hotel-service-label {
-  margin-bottom: 6px;
-  padding: 2px 7px;
+.hotel-address-link {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+.hotel-address-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.hotel-info-label {
+  padding: 1px 6px;
   border-radius: 999px;
   background: #e9f3f0;
   color: #2b7a70;
   font-size: 11px;
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.5;
 }
+.hotel-info-block .hotel-info-label { margin-bottom: 4px; }
 .hotel-service-text {
   color: #4f5e60;
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.hotel-address-text {
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.hotel-address-action {
+  color: var(--teal-dark);
+  font-size: 11px;
+  font-weight: 600;
+}
+.hotel-info-qr {
+  display: flex;
+  flex-shrink: 0;
+  width: 108px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.hotel-qr-tip {
+  margin-top: 4px;
+  color: #8b9696;
+  font-size: 10px;
+  line-height: 1.3;
 }
 
-.category-scroll { width: 100%; margin-top: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.category-scroll { width: 100%; margin-top: 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .category-scroll::-webkit-scrollbar { display: none; }
 .category-list { display: flex; width: max-content; padding: 0 16px; }
 .category-chip {
@@ -220,7 +263,25 @@ h1, h2, p { margin: 0; }
 .empty-title { margin-top: 8px; color: var(--ink); font-size: 15px; font-weight: 600; }
 .empty-desc { margin-top: 5px; color: #8b9696; font-size: 12px; }
 .empty-button { margin-top: 14px; padding: 7px 18px; border-radius: 999px; background: var(--teal-dark); color: #fff; font-size: 13px; }
+.home-wechat-qr {
+  width: 104px;
+  height: 104px;
+  border: 1px solid #ece9e3;
+  border-radius: 8px;
+  background: #fff;
+}
+
 .footer-note { margin-top: 18px; color: #a5adad; font-size: 11px; text-align: center; }
+
+.home-poster {
+  margin: 16px 16px 0;
+}
+.home-poster img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+}
 
 /* ---------------- 详情页 ---------------- */
 .page-detail { padding-bottom: 90px; }
